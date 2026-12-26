@@ -7,20 +7,7 @@
       "name": "dev-stack",
       "source": "./",
       "description": "Generic skills for starting and growing codebases: architecture and domain-driven design"
-    },
-    {
-      "name": "domain-driven-design",
-      "description": "Model software around the business domain. By wondelai, installed from wondelai/skills",
-      "homepage": "https://github.com/wondelai/skills",
-      "license": "MIT",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/wondelai/skills.git",
-        "path": "domain-driven-design",
-        "sha": "5702729f134fbaeb290d59ef438f561826affcb1"
-      },
-      "strict": false,
-      "skills": ["./"]
     }
-  ]
+  ],
+  "renames": { "domain-driven-design": null }
 }
