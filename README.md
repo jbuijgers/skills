@@ -5,7 +5,7 @@ Reusable agent skills for starting and growing new codebases. They are not tied 
 | Skill | Use it to |
 |-------|-----------|
 | [architecture](skills/architecture/SKILL.md) | Decide which folder or layer code belongs in, and what may depend on what |
-| [domain-driven-design](skills/domain-driven-design/SKILL.md) | Model the business domain: language, bounded contexts, aggregates, events |
+| [domain-driven-design](https://github.com/wondelai/skills/tree/5702729f134fbaeb290d59ef438f561826affcb1/domain-driven-design) | Model the business domain: language, bounded contexts, aggregates, events |
 
 ## Install
 
@@ -31,8 +31,12 @@ To get the latest version, add `--scope project` to the second command if you in
 claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers
 ```
 
-For other agents, such as Codex or Cursor, copy the skills in with `npx skills add jbuijgers/skills`.
+For other agents, such as Codex or Cursor, copy the skills in:
 
-## Credits
+```bash
+npx skills add jbuijgers/skills && npx skills add wondelai/skills --skill domain-driven-design
+```
 
-`domain-driven-design` is adapted from [wondelai/skills](https://github.com/wondelai/skills) (version 1.6.0), under its [MIT license](skills/domain-driven-design/LICENSE).
+## External skills
+
+`domain-driven-design` is made by [wondelai](https://github.com/wondelai/skills) (MIT). It isn't copied here: installing `dev-stack` also installs it from their repo, pinned to one commit (version 1.6.0). To move to a newer version, review their changes and update `sha` in [marketplace.json](.claude-plugin/marketplace.json), and the link in the table above.

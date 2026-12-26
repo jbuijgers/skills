@@ -4,5 +4,6 @@
   "author": { "name": "jbuijgers", "url": "https://github.com/jbuijgers" },
   "homepage": "https://github.com/jbuijgers/skills",
   "repository": "https://github.com/jbuijgers/skills",
-  "keywords": ["architecture", "domain-driven-design", "clean-architecture"]
+  "keywords": ["architecture", "domain-driven-design", "clean-architecture"],
+  "dependencies": ["domain-driven-design"]
 }
