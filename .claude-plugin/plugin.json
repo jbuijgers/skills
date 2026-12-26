@@ -5,5 +5,5 @@
   "homepage": "https://github.com/jbuijgers/skills",
   "repository": "https://github.com/jbuijgers/skills",
   "keywords": ["architecture", "domain-driven-design", "clean-architecture"],
-  "dependencies": ["domain-driven-design"]
+  "dependencies": ["domain-driven-design", "clean-architecture"]
 }

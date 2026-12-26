@@ -6,6 +6,7 @@ Reusable agent skills for starting and growing new codebases. They are not tied 
 |-------|-----------|
 | [architecture](skills/architecture/SKILL.md) | Decide which folder or layer code belongs in, and what may depend on what |
 | [domain-driven-design](https://github.com/wondelai/skills/tree/5702729f134fbaeb290d59ef438f561826affcb1/domain-driven-design) | Model the business domain: language, bounded contexts, aggregates, events |
+| [clean-architecture](https://github.com/wondelai/skills/tree/5702729f134fbaeb290d59ef438f561826affcb1/clean-architecture) | Keep business rules independent of frameworks, databases and delivery |
 
 ## Install
 
@@ -28,23 +29,27 @@ claude plugin marketplace add jbuijgers/skills && claude plugin install dev-stac
 To get the latest versions for a project install, from its root:
 
 ```bash
-claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers --scope project && claude plugin update domain-driven-design@jbuijgers --scope project
+claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers --scope project && claude plugin update domain-driven-design@jbuijgers --scope project && claude plugin update clean-architecture@jbuijgers --scope project
 ```
 
 For a global install:
 
 ```bash
-claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers && claude plugin update domain-driven-design@jbuijgers
+claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers && claude plugin update domain-driven-design@jbuijgers && claude plugin update clean-architecture@jbuijgers
 ```
 
-If a project installed `dev-stack` before `domain-driven-design` became a plugin of its own, run `claude plugin install domain-driven-design@jbuijgers --scope project` once after updating.
+Updating a project install doesn't add skills that became part of `dev-stack` later. If one is missing, first update the marketplace and `dev-stack`, then install it once, for example:
+
+```bash
+claude plugin install clean-architecture@jbuijgers --scope project
+```
 
 For other agents, such as Codex or Cursor, copy the skills in:
 
 ```bash
-npx skills add jbuijgers/skills && npx skills add wondelai/skills --skill domain-driven-design
+npx skills add jbuijgers/skills && npx skills add wondelai/skills --skill domain-driven-design clean-architecture
 ```
 
 ## External skills
 
-`domain-driven-design` is made by [wondelai](https://github.com/wondelai/skills) (MIT). It isn't copied here: installing `dev-stack` also installs it from their repo, pinned to one commit (version 1.6.0). To move to a newer version, review their changes and update `sha` in [marketplace.json](.claude-plugin/marketplace.json), and the link in the table above.
+`domain-driven-design` and `clean-architecture` are made by [wondelai](https://github.com/wondelai/skills) (MIT). They aren't copied here: installing `dev-stack` also installs them from their repo, pinned to one commit (version 1.6.0 of both). To move to a newer version, review their changes and update `sha` in [marketplace.json](.claude-plugin/marketplace.json), and the links in the table above.
