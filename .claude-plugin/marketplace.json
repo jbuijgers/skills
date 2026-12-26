@@ -1,0 +1,12 @@
+{
+  "name": "jbuijgers",
+  "description": "Reusable agent skills for developing new codebases",
+  "owner": { "name": "jbuijgers", "url": "https://github.com/jbuijgers" },
+  "plugins": [
+    {
+      "name": "dev-stack",
+      "source": "./",
+      "description": "Generic skills for starting and growing codebases: architecture and domain-driven design"
+    }
+  ]
+}
