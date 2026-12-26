@@ -35,4 +35,4 @@ For other agents, such as Codex or Cursor, copy the skills in with `npx skills a
 
 ## Credits
 
-`domain-driven-design` is adapted from [wondelai/skills](https://github.com/wondelai/skills) (version 1.4.0), under its [MIT license](skills/domain-driven-design/LICENSE).
+`domain-driven-design` is adapted from [wondelai/skills](https://github.com/wondelai/skills) (version 1.6.0), under its [MIT license](skills/domain-driven-design/LICENSE).
