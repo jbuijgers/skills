@@ -17,14 +17,20 @@ In short: use `domain-driven-design` to decide *what the model should be*, and t
 
 Three variants of the template exist, depending on the size and complexity of the package being built. Start with the simplest one that fits.
 
-The paths below assume a monorepo with `libs/` and `apps/`. Keep the layers and the dependency rule, but adapt the rest to the codebase: in a single-package repo use `src/<bounded-context>/` and `src/app/`, follow the language's own file and folder naming (the `.ts` files are only an example), and when the codebase already has a consistent convention for the same layers, follow that.
+The paths below assume a monorepo with three top-level folders:
+
+- `contexts/` -- one folder per bounded context, holding its domain, application and infrastructure code.
+- `libs/` -- technical libraries that know nothing about the business, such as logging, an HTTP client, database helpers or a design system. Code that uses a term from the domain belongs in a context, not here.
+- `apps/` -- the deployable applications that deliver the contexts to users.
+
+Keep the layers and the dependency rule, but adapt the rest to the codebase: in a single-package repo use `src/contexts/<bounded-context>/`, `src/libs/` and `src/app/`, follow the language's own file and folder naming (the `.ts` files are only an example), and when the codebase already has a consistent convention for the same layers, follow that.
 
 ### Simple variant
 
 Keep only the three concerns that matter, flattened into one folder, and split further only once a folder outgrows a single file:
 
 ```
-libs/<bounded-context>/
+contexts/<bounded-context>/
 ├── domain.ts          # Entities, value objects, invariants -- pure, no I/O
 ├── use-cases.ts       # Application logic calling the domain
 └── repository.ts      # The one adapter (DB, API, etc.) this package needs
@@ -37,7 +43,7 @@ The dependency rule still applies (`domain.ts` has zero imports from the other t
 One aggregate or a small cluster of closely related ones, still a single adapter per port, but enough logic that each concern deserves its own folder instead of a flat file. Split by concern, not yet by sub-concept:
 
 ```
-libs/<bounded-context>/
+contexts/<bounded-context>/
 ├── domain/            # Entities, value objects, invariants -- pure, no I/O
 ├── application/       # Use cases and DTOs calling the domain
 └── infrastructure/    # Adapters implementing whatever the application needs (DB, API, etc.)
@@ -50,7 +56,7 @@ The same dependency rule applies (`domain/` -> nothing, `application/` -> `domai
 This is the complete Clean Architecture + DDD layering, from innermost (no dependencies) to outermost (depends on everything inside it):
 
 ```
-libs/<bounded-context>/
+contexts/<bounded-context>/
 ├── domain/                  # Pure domain layer -- no framework, no I/O
 │   ├── <aggregate-name>/    # One folder per aggregate, named after the domain concept
 │   │   ├── <aggregate-name>.ts        # The aggregate root/entity + its invariants
@@ -66,6 +72,8 @@ libs/<bounded-context>/
     ├── persistence/           # DB/repository implementations
     └── gateways/              # External services: payment, email, third-party APIs, etc.
 
+libs/<technical-library>/          # Domain-agnostic code: logging, HTTP client, DB helpers, etc.
+
 apps/<app-name>/
 └── src/
     ├── api/ or ui/            # Delivery mechanism (HTTP routes, CLI, React components)
@@ -74,7 +82,7 @@ apps/<app-name>/
 
 For example, in an online store's `ordering` context, `domain/` would read `domain/order/`, `domain/cart/`, `domain/discount/` -- one folder per domain concept -- rather than a generic `entities/`, `value-objects/` split. Reach for `domain-driven-design` to name these folders; they should match the ubiquitous language, not implementation categories.
 
-**Dependency rule:** dependencies only point inward. `domain/` depends on nothing else in the project. `application/` depends only on `domain/`. `infrastructure/` implements `application`'s ports. `apps/` composes infrastructure and application together at the edge -- it is the only layer allowed to know about both.
+**Dependency rule:** dependencies only point inward. `domain/` depends on nothing else in the project. `application/` depends only on `domain/`. `infrastructure/` implements `application`'s ports. `apps/` composes infrastructure and application together at the edge -- it is the only layer allowed to know about both. `infrastructure/` and `apps/` may use `libs/`; `domain/` and `application/` may not. `libs/` never depends on `contexts/` or `apps/`.
 
 **When applying this template:**
 1. Start in `domain/` -- use `domain-driven-design` to name the aggregate, its invariants, and the ubiquitous language before writing a single class.
