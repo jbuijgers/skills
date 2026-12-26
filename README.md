@@ -5,6 +5,7 @@ Reusable agent skills for starting and growing new codebases. They are not tied 
 | Skill | Use it to |
 |-------|-----------|
 | [architecture](skills/architecture/SKILL.md) | Decide which folder or layer code belongs in, and what may depend on what |
+| [coding-style](skills/coding-style/SKILL.md) | Write classes that take and return functional types such as Result, Task and Maybe |
 | [domain-driven-design](https://github.com/wondelai/skills/tree/5702729f134fbaeb290d59ef438f561826affcb1/domain-driven-design) | Model the business domain: language, bounded contexts, aggregates, events |
 | [clean-architecture](https://github.com/wondelai/skills/tree/5702729f134fbaeb290d59ef438f561826affcb1/clean-architecture) | Keep business rules independent of frameworks, databases and delivery |
 
