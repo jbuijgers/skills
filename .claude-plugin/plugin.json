@@ -1,9 +1,9 @@
 {
   "name": "dev-stack",
-  "description": "Generic skills for starting and growing codebases: architecture and domain-driven design",
+  "description": "Generic skills for starting and growing codebases: architecture, coding style and domain-driven design",
   "author": { "name": "jbuijgers", "url": "https://github.com/jbuijgers" },
   "homepage": "https://github.com/jbuijgers/skills",
   "repository": "https://github.com/jbuijgers/skills",
-  "keywords": ["architecture", "domain-driven-design", "clean-architecture"],
+  "keywords": ["architecture", "coding-style", "domain-driven-design", "clean-architecture"],
   "dependencies": ["domain-driven-design", "clean-architecture"]
 }

@@ -6,7 +6,7 @@
     {
       "name": "dev-stack",
       "source": "./",
-      "description": "Generic skills for starting and growing codebases: architecture and domain-driven design"
+      "description": "Generic skills for starting and growing codebases: architecture, coding style and domain-driven design"
     },
     {
       "name": "domain-driven-design",

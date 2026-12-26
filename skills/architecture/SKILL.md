@@ -11,6 +11,7 @@ Guidance for designing and implementing software architecture in any codebase. U
 
 - **`domain-driven-design`** -- use when modeling the business domain itself: naming entities/value objects, defining aggregates and invariants, drawing bounded-context boundaries, or deciding how contexts talk to each other (context maps, anti-corruption layers). Reach for this before writing any domain-layer code.
 - **`clean-architecture`** -- use when moving business rules out of a controller, view, framework or database, sharing one rule between several entry points, or designing the use cases and adapters inside the layers.
+- **`coding-style`** -- use when writing the classes themselves: method signatures, error handling, optional values and async code. The `Result`, `Task` and `Maybe` types it uses count as part of the language, so every layer may use them, including `domain/`.
 
 In short: use `domain-driven-design` to decide *what the model should be*, and this `architecture` skill for the concrete, prescriptive answer to *which folder/layer a piece of code belongs in and what may depend on what*. Where they differ, the folder layout and dependency rule below win: `clean-architecture`, for example, lets shared operations use libraries directly, but here `application/` still goes through a port.
 
