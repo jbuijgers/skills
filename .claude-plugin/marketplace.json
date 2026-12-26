@@ -21,6 +21,20 @@
       },
       "strict": false,
       "skills": ["./"]
+    },
+    {
+      "name": "clean-architecture",
+      "description": "Keep business rules independent of frameworks, databases and delivery. By wondelai, installed from wondelai/skills",
+      "homepage": "https://github.com/wondelai/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wondelai/skills.git",
+        "path": "clean-architecture",
+        "sha": "5702729f134fbaeb290d59ef438f561826affcb1"
+      },
+      "strict": false,
+      "skills": ["./"]
     }
   ]
 }

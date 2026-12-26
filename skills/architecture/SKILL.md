@@ -7,11 +7,12 @@ description: Decide which folder or layer code belongs in and what may depend on
 
 Guidance for designing and implementing software architecture in any codebase. Use this skill whenever a task involves defining module boundaries, laying out a new package, or deciding where code should live.
 
-## Related skill
+## Related skills
 
-**`domain-driven-design`** -- use when modeling the business domain itself: naming entities/value objects, defining aggregates and invariants, drawing bounded-context boundaries, or deciding how contexts talk to each other (context maps, anti-corruption layers). Reach for this before writing any domain-layer code.
+- **`domain-driven-design`** -- use when modeling the business domain itself: naming entities/value objects, defining aggregates and invariants, drawing bounded-context boundaries, or deciding how contexts talk to each other (context maps, anti-corruption layers). Reach for this before writing any domain-layer code.
+- **`clean-architecture`** -- use when moving business rules out of a controller, view, framework or database, sharing one rule between several entry points, or designing the use cases and adapters inside the layers.
 
-In short: use `domain-driven-design` to decide *what the model should be*, and this `architecture` skill for the concrete, prescriptive answer to *which folder/layer a piece of code belongs in and what may depend on what*.
+In short: use `domain-driven-design` to decide *what the model should be*, and this `architecture` skill for the concrete, prescriptive answer to *which folder/layer a piece of code belongs in and what may depend on what*. Where they differ, the folder layout and dependency rule below win: `clean-architecture`, for example, lets shared operations use libraries directly, but here `application/` still goes through a port.
 
 ## Template
 
