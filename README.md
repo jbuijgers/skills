@@ -9,13 +9,29 @@ Reusable agent skills for starting and growing new codebases. They are not tied 
 
 ## Install
 
-From the root of the codebase that should use them:
+This repo is a Claude Code plugin called `dev-stack`. Run one of these in a terminal, then start a new Claude Code session.
+
+For the current project only, from its root:
 
 ```bash
-npx skills add jbuijgers/skills
+claude plugin marketplace add jbuijgers/skills --scope project && claude plugin install dev-stack@jbuijgers --scope project
 ```
 
-Add `--skill architecture` to install only one.
+This writes to `.claude/settings.json`. Commit that file to share the plugin with everyone who works on the project.
+
+Globally, for all your projects:
+
+```bash
+claude plugin marketplace add jbuijgers/skills && claude plugin install dev-stack@jbuijgers
+```
+
+To get the latest version, add `--scope project` to the second command if you installed it for one project:
+
+```bash
+claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers
+```
+
+For other agents, such as Codex or Cursor, copy the skills in with `npx skills add jbuijgers/skills`.
 
 ## Credits
 
