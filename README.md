@@ -25,11 +25,19 @@ Globally, for all your projects:
 claude plugin marketplace add jbuijgers/skills && claude plugin install dev-stack@jbuijgers
 ```
 
-To get the latest version, add `--scope project` to the second command if you installed it for one project:
+To get the latest versions for a project install, from its root:
 
 ```bash
-claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers
+claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers --scope project && claude plugin update domain-driven-design@jbuijgers --scope project
 ```
+
+For a global install:
+
+```bash
+claude plugin marketplace update jbuijgers && claude plugin update dev-stack@jbuijgers && claude plugin update domain-driven-design@jbuijgers
+```
+
+If a project installed `dev-stack` before `domain-driven-design` became a plugin of its own, run `claude plugin install domain-driven-design@jbuijgers --scope project` once after updating.
 
 For other agents, such as Codex or Cursor, copy the skills in:
 
